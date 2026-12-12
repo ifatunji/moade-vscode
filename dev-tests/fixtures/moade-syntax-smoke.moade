@@ -1,0 +1,86 @@
+# Moade syntax smoke test
+
+Open this file in Cursor or VS Code. Status bar language mode should read **Moade**.
+Tracked fixture path: `dev-tests/fixtures/moade-syntax-smoke.moade`.
+Automated smoke: `node dev-tests/test-language-features-smoke.js`.
+
+## Claim and evidence
+
+<!-- @claim:start -->
+Ethnoracial inequality in labor markets is reproduced through credentialing
+practices that appear race-neutral \parencite{author2024}.
+<!-- @claim:end -->
+
+<!-- @evidence:start -->
+Prior survey evidence establishes wage gaps net of education
+\textcite{smith2020}, but under-specifies employer-side sorting
+\citep{tbl:wages}.
+<!-- @evidence:end -->
+
+## Methods and results
+
+% @methods:start
+I analyze linked employer--employee data with a two-way fixed-effects design.
+Identification relies on within-firm mobility; robustness uses \eqref{eq:fe}.
+% @methods:end
+
+% @results:start
+Credential requirements raise Black--White hiring gaps even after skill controls.
+% @results:end
+
+## Objection and reply
+
+<!-- @objection:start -->
+A plausible objection is that gaps reflect unobserved productivity, not
+credential screens.
+<!-- @objection:end -->
+
+<!-- @reply:start -->
+In reply, audit and callback designs hold productivity signals fixed and still
+recover differential callbacks \parencite{pager2003,gaddis2015}.
+<!-- @reply:end -->
+
+\section{LaTeX-style heading}
+\label{sec:theory}
+
+\begin{claim}
+Credential screens operate as ethnoracial filters.
+\end{claim}
+
+\begin{definition}
+\label{def:credential}
+A *credential screen* is a formal hiring rule that requires a degree or license
+independent of measured task performance.
+\end{definition}
+
+\begin{quote}
+``Race-neutral rules can still sort on race when credentials are unequally
+distributed.''
+\end{quote}
+
+## Inline markdown checks
+
+- **Bold** and *italic* text
+- Inline code: `moade.checkInstallation`
+- Link: [Moade extension](https://github.com/ifatunji/moade-vscode)
+- Autolink: <https://docs.warp.dev>
+
+```python
+# fenced block should stay distinct from Moade markers
+print("hello moade")
+```
+
+---
+
+% @todo: confirm status-bar language is Moade
+% @note: try snippet prefixes mblock / mmark / mobjreply
+% @revise: optional — run Moade: Refresh Diagnostics from the palette
+
+### What to verify
+
+1. Language mode: **Moade** (not Markdown / Plain Text).
+2. Markers (`@claim`, `@evidence`, `@methods`, `@objection`, `@reply`, `@todo`) are colored differently from body text.
+3. Citations (`\parencite{...}`, `\textcite{...}`) and refs (`\ref{...}`, `\eqref{...}`, `\label{...}`) highlight.
+4. Headings, lists, bold/italic, fenced code, and horizontal rule highlight.
+5. Command Palette → `Moade: # Characters and Words` runs on this buffer.
+6. Optional: type `mblock` + Tab to expand a marker-block snippet.

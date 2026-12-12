@@ -1,0 +1,42 @@
+{
+  "comments": {
+    "lineComment": "%",
+    "blockComment": ["<!--", "-->"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "colorizedBracketPairs": [],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "<", "close": ">", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["(", ")"],
+    ["[", "]"],
+    ["`", "`"],
+    ["_", "_"],
+    ["*", "*"],
+    ["{", "}"],
+    ["'", "'"],
+    ["\"", "\""],
+    ["<", ">"],
+    ["~", "~"],
+    ["$", "$"]
+  ],
+  "folding": {
+    "offSide": true,
+    "markers": {
+      "start": "^\\s*(?:<!--\\s*#?region\\b.*-->|(?:%|<!--\\s*)\\s*@(?:claim|premise|warrant|rationale|data|evidence|methods|results|reply|counterargument|rebuttal|concession|objection|argument|support|citation|definition|quote|stereotype|quantitative|qualitative|discipline|liberal|conservative|todo|revise|question|flag|note):start\\b(?:\\s*-->)?)",
+      "end": "^\\s*(?:<!--\\s*#?endregion\\b.*-->|(?:%|<!--\\s*)\\s*@(?:claim|premise|warrant|rationale|data|evidence|methods|results|reply|counterargument|rebuttal|concession|objection|argument|support|citation|definition|quote|stereotype|quantitative|qualitative|discipline|liberal|conservative|todo|revise|question|flag|note):end\\b(?:\\s*-->)?)"
+    }
+  },
+  "wordPattern": {
+    "pattern": "(\\p{Alphabetic}|\\p{Number}|\\p{Nonspacing_Mark})(((\\p{Alphabetic}|\\p{Number}|\\p{Nonspacing_Mark})|[_])?(\\p{Alphabetic}|\\p{Number}|\\p{Nonspacing_Mark}))*",
+    "flags": "ug"
+  }
+}

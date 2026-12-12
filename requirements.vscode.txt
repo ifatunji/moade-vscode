@@ -1,0 +1,18 @@
+# Bundled Python runtime for the self-contained VS Code package.
+# These dependencies cover the Python helpers under scripts/ used by the extension.
+
+requests>=2.32.0
+urllib3>=2.0.0
+beautifulsoup4>=4.12.0
+markdownify>=1.2.0
+PyYAML>=6.0
+bibtexparser>=1.4.3,<2.0.0
+python-dotenv>=1.0.0
+pyzotero>=1.7.5
+httpx>=0.28.1
+pydantic>=2,<3
+pypdf>=6.0.0
+rich>=14.0.0
+tenacity>=8.2.3
+whenever>=0.8.8
+boxsdk[jwt]>=3.10.1

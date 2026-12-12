@@ -1,0 +1,314 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Moade",
+  "scopeName": "source.moade",
+  "patterns": [
+    { "include": "#fenced-code-block" },
+    { "include": "#html-block" },
+    { "include": "#markers" },
+    { "include": "#heading-atx" },
+    { "include": "#heading-setext" },
+    { "include": "#headings" },
+    { "include": "#blockquote" },
+    { "include": "#list-ordered" },
+    { "include": "#list-unordered" },
+    { "include": "#horizontal-rule" },
+    { "include": "#quotes" },
+    { "include": "#theoremLike" },
+    { "include": "#appendix" },
+    { "include": "#inline-code" },
+    { "include": "#citations" },
+    { "include": "#references" },
+    { "include": "#definitions" },
+    { "include": "#image-inline" },
+    { "include": "#link-inline" },
+    { "include": "#autolink" },
+    { "include": "#bold" },
+    { "include": "#italic" },
+    { "include": "#escape" },
+    { "include": "text.html.markdown" }
+  ],
+  "repository": {
+    "markers": {
+      "patterns": [
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:claim|premise|warrant)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.claim" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:rationale|support|argument)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.rationale" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:evidence|data|results)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.evidence" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@methods\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.methods" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:objection|counterargument|rebuttal|concession)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.objection" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@reply\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.reply" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:definition|citation|quote)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.definition" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:todo|revise|question|flag|note)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.annotation" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:stereotype|quantitative|qualitative|discipline|liberal|conservative)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.domain" } }
+        }
+      ]
+    },
+    "citations": {
+      "patterns": [
+        {
+          "name": "moade.inline.citation",
+          "match": "\\\\(?:[A-Za-z]*cite[A-Za-z]*|nocite)\\*?(?:\\[[^\\]]*\\]){0,2}\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "references": {
+      "patterns": [
+        {
+          "name": "moade.inline.reference",
+          "match": "\\\\(?:ref|eqref|autoref|cref|Cref|pageref|nameref|vref)\\*?\\{[^\\}]*\\}"
+        },
+        {
+          "name": "moade.inline.label",
+          "match": "\\\\label\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "definitions": {
+      "patterns": [
+        {
+          "name": "moade.inline.definition",
+          "match": "\\\\(?:newglossaryentry|newacronym|defterm|termdef|define)\\*?(?:\\[[^\\]]*\\])?\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "quotes": {
+      "patterns": [
+        {
+          "name": "moade.block.quote.begin",
+          "match": "\\\\begin\\{(?:quote|quotation|displayquote|verse)\\}"
+        },
+        {
+          "name": "moade.block.quote.end",
+          "match": "\\\\end\\{(?:quote|quotation|displayquote|verse)\\}"
+        }
+      ]
+    },
+    "headings": {
+      "patterns": [
+        {
+          "name": "moade.section.heading",
+          "match": "^\\s*\\\\(?:part|chapter|section|subsection|subsubsection|paragraph|subparagraph)\\*?\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "appendix": {
+      "patterns": [
+        {
+          "name": "moade.section.appendix",
+          "match": "^\\s*\\\\appendix\\b"
+        }
+      ]
+    },
+    "theoremLike": {
+      "patterns": [
+        {
+          "name": "moade.block.theorem.begin",
+          "match": "\\\\begin\\{(?:theorem|lemma|proposition|corollary|proof|definition|remark|example|axiom|claim|argument|objection|reply)\\}"
+        },
+        {
+          "name": "moade.block.theorem.end",
+          "match": "\\\\end\\{(?:theorem|lemma|proposition|corollary|proof|definition|remark|example|axiom|claim|argument|objection|reply)\\}"
+        }
+      ]
+    },
+    "fenced-code-block": {
+      "patterns": [{
+        "name": "markup.fenced_code.block.markdown",
+        "begin": "^(```|~~~)\\s*([a-zA-Z0-9_+-]*)?\\s*$",
+        "beginCaptures": {
+          "1": { "name": "punctuation.definition.markdown" },
+          "2": { "name": "fenced_code.block.language.markdown" }
+        },
+        "end": "^(\\1)\\s*$",
+        "endCaptures": {
+          "1": { "name": "punctuation.definition.markdown" }
+        }
+      }]
+    },
+    "inline-code": {
+      "patterns": [{
+        "name": "markup.inline.raw.string.markdown",
+        "match": "(`+)([^`].*?)\\1",
+        "captures": {
+          "1": { "name": "punctuation.definition.raw.markdown" },
+          "2": { "name": "markup.inline.raw.markdown" }
+        }
+      }]
+    },
+    "heading-atx": {
+      "patterns": [{
+        "name": "markup.heading.markdown",
+        "match": "^(?:[ ]{0,3}|[ \\t]*\\t[ \\t]*)(#{1,})\\s+(.*?)\\s*(#+)?\\s*$",
+        "captures": {
+          "1": { "name": "punctuation.definition.heading.markdown" },
+          "2": { "name": "entity.name.section.markdown" },
+          "3": { "name": "punctuation.definition.heading.markdown" }
+        }
+      }]
+    },
+    "heading-setext": {
+      "patterns": [
+        {
+          "name": "markup.heading.setext.1.markdown",
+          "match": "^(.+)\\n(=+)\\s*$",
+          "captures": {
+            "1": { "name": "entity.name.section.markdown" },
+            "2": { "name": "punctuation.definition.heading.markdown" }
+          }
+        },
+        {
+          "name": "markup.heading.setext.2.markdown",
+          "match": "^(.+)\\n(-+)\\s*$",
+          "captures": {
+            "1": { "name": "entity.name.section.markdown" },
+            "2": { "name": "punctuation.definition.heading.markdown" }
+          }
+        }
+      ]
+    },
+    "bold": {
+      "patterns": [{
+        "name": "markup.bold.markdown",
+        "match": "(\\*\\*|__)(?=\\S)(.+?)(?<=\\S)\\1",
+        "captures": {
+          "1": { "name": "punctuation.definition.bold.markdown" },
+          "2": { "name": "markup.bold.markdown" }
+        }
+      }]
+    },
+    "italic": {
+      "patterns": [{
+        "name": "markup.italic.markdown",
+        "match": "(\\*|_)(?=\\S)(.+?)(?<=\\S)\\1",
+        "captures": {
+          "1": { "name": "punctuation.definition.italic.markdown" },
+          "2": { "name": "markup.italic.markdown" }
+        }
+      }]
+    },
+    "link-inline": {
+      "patterns": [{
+        "name": "meta.link.inline.markdown",
+        "match": "(\\[)([^\\]]+)(\\])(\\()([^)]+)(\\))",
+        "captures": {
+          "1": { "name": "punctuation.definition.link.markdown" },
+          "2": { "name": "string.other.link.title.markdown" },
+          "3": { "name": "punctuation.definition.link.markdown" },
+          "4": { "name": "punctuation.definition.metadata.markdown" },
+          "5": { "name": "markup.underline.link.markdown" },
+          "6": { "name": "punctuation.definition.metadata.markdown" }
+        }
+      }]
+    },
+    "image-inline": {
+      "patterns": [{
+        "name": "meta.image.inline.markdown",
+        "match": "(!)\\[([^\\]]*)\\](\\()([^)]+)(\\))",
+        "captures": {
+          "1": { "name": "punctuation.definition.image.markdown" },
+          "2": { "name": "string.other.link.description.markdown" },
+          "3": { "name": "punctuation.definition.metadata.markdown" },
+          "4": { "name": "markup.underline.link.image.markdown" },
+          "5": { "name": "punctuation.definition.metadata.markdown" }
+        }
+      }]
+    },
+    "autolink": {
+      "patterns": [{
+        "name": "markup.underline.link.markdown",
+        "match": "<(https?://[^>]+|[a-zA-Z0-9.+-]+@[a-zA-Z0-9.-]+)>",
+        "captures": {
+          "1": { "name": "markup.underline.link.markdown" }
+        }
+      }]
+    },
+    "list-unordered": {
+      "patterns": [{
+        "name": "markup.list.unnumbered.markdown",
+        "begin": "^(\\s*)([*+-])\\s+",
+        "beginCaptures": {
+          "2": { "name": "punctuation.definition.list.begin.markdown" }
+        },
+        "end": "^(?!\\1\\s+)",
+        "patterns": [{ "include": "$self" }]
+      }]
+    },
+    "list-ordered": {
+      "patterns": [{
+        "name": "markup.list.numbered.markdown",
+        "begin": "^(\\s*)(\\d+\\.)\\s+",
+        "beginCaptures": {
+          "2": { "name": "punctuation.definition.list.begin.markdown" }
+        },
+        "end": "^(?!\\1\\s+)",
+        "patterns": [{ "include": "$self" }]
+      }]
+    },
+    "blockquote": {
+      "patterns": [{
+        "name": "markup.quote.markdown",
+        "begin": "^\\s*(>)\\s+",
+        "beginCaptures": {
+          "1": { "name": "punctuation.definition.quote.begin.markdown" }
+        },
+        "end": "^(?!\\s*>)",
+        "patterns": [{ "include": "$self" }]
+      }]
+    },
+    "horizontal-rule": {
+      "patterns": [{
+        "name": "meta.separator.markdown",
+        "match": "^\\s*([-*_])(\\s*\\1){2,}\\s*$"
+      }]
+    },
+    "escape": {
+      "patterns": [{
+        "name": "constant.character.escape.markdown",
+        "match": "\\\\[\\\\`*_{}\\[\\]()#+\\-.!]"
+      }]
+    },
+    "html-block": {
+      "patterns": [{
+        "name": "text.html.markdown",
+        "begin": "^\\s*<(div|table|pre|p|blockquote|h[1-6])\\b",
+        "end": "</\\1>",
+        "patterns": []
+      }]
+    }
+  }
+}

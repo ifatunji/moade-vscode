@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+testpaths = ["scripts/canvas_lms", "scripts/nih"]
+norecursedirs = ["node_modules", ".venv", ".git", "dist", "out"]
+
+[tool.ruff]
+target-version = "py311"

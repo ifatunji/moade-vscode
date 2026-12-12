@@ -1,0 +1,68 @@
+# Git & CI
+.git
+.gitignore
+.gitattributes
+.github/**
+
+# Development & test directories
+.vscode/**
+.vscode-test/**
+dev-tests/**
+dist/**
+out/**
+*.vsix
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Non-runtime docs & scripts
+CONTRIBUTING.md
+MANUAL.md
+API_INTEGRATION.md
+ZOT_INTEGRATION.md
+pyproject.toml
+requirements.txt
+install-vsix.sh
+scripts/build-vsix.js
+scripts/setup-python.js
+scripts/nih/test_nih.py
+scripts/canvas_lms/test_export.py
+
+# OS & Python cache noise
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+**/__pycache__/**
+**/*.pyc
+.venv/**
+.pytest_cache/**
+.ruff_cache/**
+.cache/**
+.eslintcache
+.claude/**
+
+# Local secrets
+.env
+.env.local
+*.env
+*.key
+*.local
+
+# Prune non-runtime files from node_modules
+node_modules/@types/**
+node_modules/undici-types/**
+node_modules/**/.github/**
+node_modules/**/.history/**
+node_modules/**/src/**
+node_modules/**/*.d.ts
+node_modules/**/*.ts
+node_modules/**/*.map
+node_modules/**/*.md
+node_modules/**/README*
+node_modules/**/CHANGELOG*

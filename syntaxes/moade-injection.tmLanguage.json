@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Moade Injection",
+  "scopeName": "source.moade.injection",
+  "injectionSelector": "L:text.tex.latex, L:text.tex.markdown_latex_combined, L:text.html.markdown, L:source.gfm, L:text.plain",
+  "patterns": [
+    { "include": "#markers" },
+    { "include": "#citations" },
+    { "include": "#references" },
+    { "include": "#definitions" },
+    { "include": "#quotes" },
+    { "include": "#headings" },
+    { "include": "#appendix" },
+    { "include": "#theoremLike" }
+  ],
+  "repository": {
+    "markers": {
+      "patterns": [
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:claim|premise|warrant)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.claim" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:rationale|support|argument)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.rationale" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:evidence|data|results)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.evidence" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@methods\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.methods" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:objection|counterargument|rebuttal|concession)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.objection" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@reply\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.reply" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:definition|citation|quote)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.definition" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:todo|revise|question|flag|note)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.annotation" } }
+        },
+        {
+          "name": "meta.annotation.moade",
+          "match": "(<!--\\s*|%\\s*)(@(?:stereotype|quantitative|qualitative|discipline|liberal|conservative)\\b(?::(?:start|end))?)(\\s*-->)?",
+          "captures": { "2": { "name": "moade.marker.domain" } }
+        }
+      ]
+    },
+    "citations": {
+      "patterns": [
+        {
+          "name": "moade.inline.citation",
+          "match": "\\\\(?:[A-Za-z]*cite[A-Za-z]*|nocite)\\*?(?:\\[[^\\]]*\\]){0,2}\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "references": {
+      "patterns": [
+        {
+          "name": "moade.inline.reference",
+          "match": "\\\\(?:ref|eqref|autoref|cref|Cref|pageref|nameref|vref)\\*?\\{[^\\}]*\\}"
+        },
+        {
+          "name": "moade.inline.label",
+          "match": "\\\\label\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "definitions": {
+      "patterns": [
+        {
+          "name": "moade.inline.definition",
+          "match": "\\\\(?:newglossaryentry|newacronym|defterm|termdef|define)\\*?(?:\\[[^\\]]*\\])?\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "quotes": {
+      "patterns": [
+        {
+          "name": "moade.block.quote.begin",
+          "match": "\\\\begin\\{(?:quote|quotation|displayquote|verse)\\}"
+        },
+        {
+          "name": "moade.block.quote.end",
+          "match": "\\\\end\\{(?:quote|quotation|displayquote|verse)\\}"
+        }
+      ]
+    },
+    "headings": {
+      "patterns": [
+        {
+          "name": "moade.section.heading",
+          "match": "^\\s*\\\\(?:part|chapter|section|subsection|subsubsection|paragraph|subparagraph)\\*?\\{[^\\}]*\\}"
+        }
+      ]
+    },
+    "appendix": {
+      "patterns": [
+        {
+          "name": "moade.section.appendix",
+          "match": "^\\s*\\\\appendix\\b"
+        }
+      ]
+    },
+    "theoremLike": {
+      "patterns": [
+        {
+          "name": "moade.block.theorem.begin",
+          "match": "\\\\begin\\{(?:theorem|lemma|proposition|corollary|proof|definition|remark|example|axiom|claim|argument|objection|reply)\\}"
+        },
+        {
+          "name": "moade.block.theorem.end",
+          "match": "\\\\end\\{(?:theorem|lemma|proposition|corollary|proof|definition|remark|example|axiom|claim|argument|objection|reply)\\}"
+        }
+      ]
+    }
+  }
+}

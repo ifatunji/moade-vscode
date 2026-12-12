@@ -1,0 +1,293 @@
+{
+  "Moade Marker Block": {
+    "prefix": "mblock",
+    "body": [
+      "% @${1|claim,premise,warrant,rationale,evidence,data,methods,results,reply,counterargument,objection,rebuttal,concession,argument,support,citation,definition,quote,stereotype,quantitative,qualitative,discipline,todo,revise,question,flag,note|}:start",
+      "$0",
+      "% @${1}:end"
+    ],
+    "description": "Insert a Moade marker block."
+  },
+  "Moade Marker Inline": {
+    "prefix": "mmark",
+    "body": [
+      "% @${1|claim,premise,warrant,rationale,evidence,data,methods,results,reply,counterargument,objection,rebuttal,argument,support,citation,definition,quote,todo,revise,note|}"
+    ],
+    "description": "Insert a single-line Moade marker."
+  },
+  "Moade Abstract": {
+    "prefix": "mabstract",
+    "body": [
+      "\\begin{abstract}",
+      "% @claim:start",
+      "This article argues that ${1:core claim}.",
+      "% @claim:end",
+      "% @methods:start",
+      "Using ${2:data/method}, I show ${3:key result}.",
+      "% @methods:end",
+      "% @results:start",
+      "The analysis contributes to ${4:debate} by ${5:contribution}.",
+      "% @results:end",
+      "\\end{abstract}"
+    ],
+    "description": "Insert an abstract scaffold with claim/method/result markers."
+  },
+  "Moade Literature Review Paragraph": {
+    "prefix": "mlit",
+    "body": [
+      "% @evidence:start",
+      "Prior work in ${1:subfield} establishes ${2:consensus claim}. However, this literature under-specifies ${3:gap}.",
+      "Building on ${4:\\textcite{key}}, I argue that ${5:bridge claim}.",
+      "% @evidence:end"
+    ],
+    "description": "Insert a literature review paragraph pattern."
+  },
+  "Moade Objection Reply": {
+    "prefix": "mobjreply",
+    "body": [
+      "% @objection:start",
+      "A plausible objection is that ${1:objection}.",
+      "% @objection:end",
+      "% @reply:start",
+      "In reply, I show that ${2:response}, supported by ${3:evidence/citation}.",
+      "% @reply:end"
+    ],
+    "description": "Insert an objection/reply pair."
+  },
+  "Moade Premise": {
+    "prefix": "mpremise",
+    "body": [
+      "% @premise:start",
+      "P${1:1}: ${2:premise statement}",
+      "% @premise:end",
+      "% @warrant:start",
+      "${3:Warrant connecting premise to claim}.",
+      "% @warrant:end"
+    ],
+    "description": "Insert a premise/warrant scaffold for formal argument."
+  },
+  "Moade Method Paragraph": {
+    "prefix": "mmethodpara",
+    "body": [
+      "% @methods:start",
+      "I analyze ${1:data source} using ${2:method}.",
+      "The identification strategy relies on ${3:assumption}, and robustness is checked via ${4:check}.",
+      "% @methods:end"
+    ],
+    "description": "Insert a methods paragraph scaffold."
+  },
+  "Moade Conclusion Paragraph": {
+    "prefix": "mconclusion",
+    "body": [
+      "% @claim:start",
+      "In conclusion, this study shows that ${1:final claim}.",
+      "% @claim:end",
+      "% @results:start",
+      "These findings imply ${2:implication} and motivate ${3:future research}.",
+      "% @results:end"
+    ],
+    "description": "Insert a conclusion scaffold."
+  },
+  "Moade Annotation Todo": {
+    "prefix": "mtodo",
+    "body": ["% @todo: ${1:describe what needs to be done}"],
+    "description": "Insert a todo annotation marker."
+  },
+  "Moade Annotation Revise": {
+    "prefix": "mrevise",
+    "body": ["% @revise: ${1:describe what needs revision}"],
+    "description": "Insert a revise annotation marker."
+  },
+  "Moade Zotero Search": {
+    "prefix": "mzsearch",
+    "body": ["% moade:zotero-search ${1:search query}"],
+    "description": "Trigger an inline Zotero library search."
+  },
+  "Moade Journal Skeleton": {
+    "prefix": "mjournal",
+    "body": [
+      "\\section{Introduction}",
+      "% @claim:start",
+      "${1:Main claim}",
+      "% @claim:end",
+      "",
+      "\\section{Literature Review}",
+      "% @evidence:start",
+      "${2:Position this paper in existing scholarship}",
+      "% @evidence:end",
+      "",
+      "\\section{Methods}",
+      "% @methods:start",
+      "${3:Design and data}",
+      "% @methods:end",
+      "",
+      "\\section{Results}",
+      "% @results:start",
+      "${4:Core findings}",
+      "% @results:end",
+      "",
+      "\\section{Discussion}",
+      "% @counterargument:start",
+      "${5:Alternative explanation}",
+      "% @counterargument:end",
+      "% @reply:start",
+      "${6:Response}",
+      "% @reply:end",
+      "",
+      "\\section{Conclusion}",
+      "${7:Implications and closing argument}"
+    ],
+    "description": "Insert a journal-article section skeleton."
+  },
+  "Moade Conference Skeleton": {
+    "prefix": "mconference",
+    "body": [
+      "\\section{Problem}",
+      "% @claim:start",
+      "${1:Research problem}",
+      "% @claim:end",
+      "",
+      "\\section{Argument}",
+      "% @argument:start",
+      "${2:Argument flow}",
+      "% @argument:end",
+      "",
+      "\\section{Evidence}",
+      "% @evidence:start",
+      "${3:Most persuasive evidence}",
+      "% @evidence:end",
+      "",
+      "\\section{Takeaways}",
+      "% @results:start",
+      "${4:Main takeaway points}",
+      "% @results:end"
+    ],
+    "description": "Insert a conference-paper section skeleton."
+  },
+  "Moade Dissertation Chapter Skeleton": {
+    "prefix": "mchapter",
+    "body": [
+      "\\chapter{${1:Chapter Title}}",
+      "",
+      "\\section{Overview}",
+      "% @claim:start",
+      "${2:Chapter contribution}",
+      "% @claim:end",
+      "",
+      "\\section{Theory}",
+      "% @definition:start",
+      "${3:Conceptual definitions}",
+      "% @definition:end",
+      "",
+      "\\section{Data and Methods}",
+      "% @data:start",
+      "${4:Data details}",
+      "% @data:end",
+      "% @methods:start",
+      "${5:Method details}",
+      "% @methods:end",
+      "",
+      "\\section{Findings}",
+      "% @results:start",
+      "${6:Findings}",
+      "% @results:end",
+      "",
+      "\\section{Objections and Replies}",
+      "% @objection:start",
+      "${7:Key objection}",
+      "% @objection:end",
+      "% @reply:start",
+      "${8:Reply}",
+      "% @reply:end",
+      "",
+      "\\section{Conclusion}",
+      "${9:Transition to next chapter}"
+    ],
+    "description": "Insert a dissertation chapter scaffold."
+  },
+  "Moade NIH Specific Aims": {
+    "prefix": "mnih-aims",
+    "body": [
+      "\\section*{Specific Aims}",
+      "",
+      "% @claim:start",
+      "${1:Opening significance statement. One paragraph on the gap this proposal addresses.}",
+      "% @claim:end",
+      "",
+      "\\textbf{Long-Term Goal:} ${2:long-term goal}",
+      "",
+      "\\textbf{Overall Objective:} ${3:overall objective}",
+      "",
+      "\\textbf{Central Hypothesis:} ${4:central hypothesis}",
+      "",
+      "\\textbf{Rationale:} ${5:rationale}",
+      "",
+      "We will test our central hypothesis and accomplish our objective via the following Specific Aims:",
+      "",
+      "\\textbf{Aim 1:} ${6:Aim 1 title}. % @claim",
+      "${7:Aim 1 description and expected outcomes.}",
+      "",
+      "\\textbf{Aim 2:} ${8:Aim 2 title}. % @claim",
+      "${9:Aim 2 description and expected outcomes.}",
+      "",
+      "\\textbf{Aim 3:} ${10:Aim 3 title (optional)}.",
+      "${11:Aim 3 description.}",
+      "",
+      "% @results:start",
+      "${12:Expected outcomes, innovation, and impact.}",
+      "% @results:end"
+    ],
+    "description": "Insert an NIH Specific Aims page scaffold."
+  },
+  "Moade NSF Project Description": {
+    "prefix": "mnsf",
+    "body": [
+      "\\section{Introduction and Motivation}",
+      "% @claim:start",
+      "${1:Problem statement and research questions}",
+      "% @claim:end",
+      "",
+      "\\section{Background and Related Work}",
+      "% @evidence:start",
+      "${2:Literature context and gap}",
+      "% @evidence:end",
+      "",
+      "\\section{Research Plan}",
+      "% @methods:start",
+      "${3:Methodology and approach}",
+      "% @methods:end",
+      "",
+      "\\section{Expected Outcomes and Timeline}",
+      "% @results:start",
+      "${4:Deliverables and milestones}",
+      "% @results:end",
+      "",
+      "\\section{Broader Impacts}",
+      "${5:Educational, societal, and disciplinary impacts}"
+    ],
+    "description": "Insert an NSF Project Description scaffold."
+  },
+  "Moade Response to Reviewers": {
+    "prefix": "mreviewers",
+    "body": [
+      "\\section*{Response to Reviewers}",
+      "",
+      "\\subsection*{Reviewer 1}",
+      "",
+      "\\textbf{Point 1:} ${1:Reviewer point verbatim or paraphrase.}",
+      "",
+      "\\textbf{Response:} ${2:Your response.}",
+      "",
+      "\\textbf{Change made:} ${3:What you changed in the manuscript.}",
+      "",
+      "\\subsection*{Reviewer 2}",
+      "",
+      "\\textbf{Point 1:} ${4:Reviewer point.}",
+      "",
+      "\\textbf{Response:} ${5:Your response.}",
+      "",
+      "\\textbf{Change made:} ${6:Change made.}"
+    ],
+    "description": "Insert a response-to-reviewers scaffold."
+  }
+}

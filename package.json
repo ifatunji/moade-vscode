@@ -1,0 +1,1922 @@
+{
+  "name": "moade",
+  "displayName": "Moade",
+  "description": "Semantic writing intelligence for academic philosophy and the social sciences — argument markers, Zotero integration, Inciteful paper discovery, diagnostics, and research templates.",
+  "version": "0.1.0",
+  "publisher": "ifatunji",
+  "author": {
+    "name": "Mosi Adesina Ifatunji"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=16.0.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "latex",
+    "markdown",
+    "academic writing",
+    "philosophy",
+    "social science",
+    "zotero",
+    "citations",
+    "argument",
+    "rhetoric"
+  ],
+  "activationEvents": [
+    "onLanguage:latex",
+    "onLanguage:markdown",
+    "onLanguage:plaintext",
+    "onLanguage:markdown_latex_combined",
+    "onLanguage:moade"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "setup:python": "node ./scripts/setup-python.js",
+    "package:vsix": "node ./scripts/build-vsix.js",
+    "package:vsix:selfcontained": "node ./scripts/build-vsix.js --selfcontained",
+    "install:vsix": "bash ./install-vsix.sh",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "test": "node ./dev-tests/run-all.js",
+    "test:inciteful": "node ./dev-tests/test-inciteful-adapter.js",
+    "test:distribution": "node ./dev-tests/test-distribution-readiness.js"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "moade",
+        "aliases": [
+          "Moade",
+          "moade"
+        ],
+        "extensions": [
+          ".moade",
+          ".mtex",
+          ".mmd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "moade",
+        "scopeName": "source.moade",
+        "path": "./syntaxes/moade.tmLanguage.json",
+        "unbalancedBracketScopes": [
+          "markup.underline.link.markdown",
+          "punctuation.definition.list.begin.markdown"
+        ]
+      },
+      {
+        "scopeName": "source.moade.injection",
+        "path": "./syntaxes/moade-injection.tmLanguage.json",
+        "injectTo": [
+          "text.tex.latex",
+          "text.tex.markdown_latex_combined",
+          "text.html.markdown",
+          "source.gfm",
+          "text.plain"
+        ]
+      },
+      {
+        "scopeName": "source.moade.markdown_latex_combined.tweaks",
+        "path": "./syntaxes/markdown-latex-combined-tweaks.tmLanguage.json",
+        "injectTo": [
+          "text.tex.markdown_latex_combined"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "moade",
+        "path": "./snippets/moade.code-snippets"
+      },
+      {
+        "language": "latex",
+        "path": "./snippets/moade.code-snippets"
+      },
+      {
+        "language": "markdown",
+        "path": "./snippets/moade.code-snippets"
+      },
+      {
+        "language": "plaintext",
+        "path": "./snippets/moade.code-snippets"
+      },
+      {
+        "language": "markdown_latex_combined",
+        "path": "./snippets/moade.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "moade.insertTemplate",
+        "title": "Templates",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.projectReport",
+        "title": "Generate Project Report",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.buildDocument",
+        "title": "Build Active Document",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.buildWithBiber",
+        "title": "Build with Biber (Full Pass)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.buildWithPandoc",
+        "title": "Convert with Pandoc",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.viewPdf",
+        "title": "View Active PDF",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.buildAndView",
+        "title": "Build .pdf",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.refreshDiagnostics",
+        "title": "Refresh Diagnostics",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.zoteroPullNotes",
+        "title": "Pull Zotero Item Notes into Document",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.zoteroSearchZotPy",
+        "title": "S -> Zotero",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.incitefulSearch",
+        "title": "S -> Lineage",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.archSearch",
+        "title": "S -> Internet Archive",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.booksSearch",
+        "title": "S -> Google Books",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.boxListFolder",
+        "title": "S -> Box Folder",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.publicaListGeos",
+        "title": "S -> ProPublica Geos",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.publicaGeoByFips",
+        "title": "S -> ProPublica Geo by County FIPS",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.publicaSystemById",
+        "title": "S -> ProPublica System by ID",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.dwListFeeds",
+        "title": "S -> DW RSS Feeds",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.dwFetchFeedByUrl",
+        "title": "S -> DW RSS Feed by URL",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.dwTopNews",
+        "title": "S -> DW Top Stories",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.lookupISBN",
+        "title": "Lookup Book by ISBN",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.insertBookCitation",
+        "title": "Insert Book Citation",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grantsSearch",
+        "title": "S -> Federal Grants",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.searchNSFGrants",
+        "title": "S -> NSF Grants",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.searchUniversityGrants",
+        "title": "S -> University-Eligible Grants",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.searchActiveGrants",
+        "title": "S -> Active Grants (Deadlines)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.nsfSearch",
+        "title": "S -> NSF Awards",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.nsfSearchByPI",
+        "title": "S -> NSF Awards by PI",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.nsfSearchByInstitution",
+        "title": "S -> NSF Awards by Institution",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.unifiedGrantsSearch",
+        "title": "S -> All Grants (NIH + NSF + Grants.gov)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.unifiedSearchByPI",
+        "title": "S -> All Awards by PI (NIH + NSF)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.unifiedSearchByInstitution",
+        "title": "S -> All Grants by Institution",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.configureUnifiedSearch",
+        "title": "Configure Unified Grants Search",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.buildLitReviewSeed",
+        "title": "Build Literature Review Seed Network",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.searchWikipedia",
+        "title": "S -> Wikipedia",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.searchOED",
+        "title": "S -> OED",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.countText",
+        "title": "# Characters and Words",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completeSentence",
+        "title": "W -> Sentence",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completeParagraph",
+        "title": "W -> Paragraph",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.toggleCompletion",
+        "title": "Toggle Text Completion",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.selectCompletionLevel",
+        "title": "W -> Level",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.toggleResearchMode",
+        "title": "W -> Toggle Research Mode",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.refreshBibliography",
+        "title": "W -> Refresh Bibliography",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.showQuickFix",
+        "title": "Fix Problem at Cursor",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.installExtension",
+        "title": "Install",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.checkInstallation",
+        "title": "Check Installation Status",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.canvasSearch",
+        "title": "S -> Canvas LMS",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.canvasGrades",
+        "title": "Export Canvas Grades (CSV)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.canvasPullCourse",
+        "title": "Pull Canvas Course to Markdown",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.feedlySearch",
+        "title": "S -> Feedly Feeds",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.feedlySubscriptions",
+        "title": "S -> Feedly Subscriptions",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.feedlyContentSearch",
+        "title": "S -> Feedly Content",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellSuggest",
+        "title": "Spelling: Suggest Corrections",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellAddWord",
+        "title": "Spelling: Add Word to Dictionary",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellIgnoreWord",
+        "title": "Spelling: Ignore Word",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellToggle",
+        "title": "Spelling: Toggle Spell Check",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellStatusOn",
+        "title": "Spell Check: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.spellStatusOff",
+        "title": "Spell Check: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarCheckDocument",
+        "title": "Grammar: Check Document",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarClearDiagnostics",
+        "title": "Grammar: Clear Diagnostics",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarToggle",
+        "title": "Grammar: Toggle Grammar Check",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarStatusOn",
+        "title": "Grammar Check: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarStatusOff",
+        "title": "Grammar Check: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.writingToggle",
+        "title": "Toggle Writing Checks",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.writingStatusOn",
+        "title": "Writing Checks: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.writingStatusOff",
+        "title": "Writing Checks: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.foldingToggle",
+        "title": "Toggle Folding",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.foldingStatusOn",
+        "title": "Folding: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.foldingStatusOff",
+        "title": "Folding: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.paragraphFoldingToggle",
+        "title": "Toggle Paragraph Folding",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.paragraphFoldingStatusOn",
+        "title": "Paragraph Folding: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.paragraphFoldingStatusOff",
+        "title": "Paragraph Folding: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.outlineToggle",
+        "title": "Toggle Outline Provider",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.outlineStatusOn",
+        "title": "Outline: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.outlineStatusOff",
+        "title": "Outline: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.terminologyToggle",
+        "title": "Toggle Terminology Diagnostics",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.terminologyStatusOn",
+        "title": "Terminology: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.terminologyStatusOff",
+        "title": "Terminology: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.researchModeStatusOn",
+        "title": "Research Mode: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.researchModeStatusOff",
+        "title": "Research Mode: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.toggleTextCompletion",
+        "title": "Toggle Text Completion",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completionStatusOn",
+        "title": "Text Completion: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completionStatusOff",
+        "title": "Text Completion: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completionLevelStatusSentence",
+        "title": "Level: [Sentence] / Paragraph",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.completionLevelStatusParagraph",
+        "title": "Level: Sentence / [Paragraph]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.toggleSyncfusion",
+        "title": "Toggle Syncfusion for Current File",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.toggleDraftingMode",
+        "title": "Toggle Drafting Mode",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.draftingStatusOn",
+        "title": "Drafting Mode: [YES] / NO",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.draftingStatusOff",
+        "title": "Drafting Mode: YES / [NO]",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.convertDraftToTex",
+        "title": "Convert Draft (.d) to .tex",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarCheckOnDemand",
+        "title": "Grammar Check (On-Demand, Multi-Level)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarCheckSentence",
+        "title": "Grammar Check: Sentence",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarCheckParagraph",
+        "title": "Grammar Check: Paragraph",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarCheckSection",
+        "title": "Grammar Check: Section",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.grammarClearOnDemand",
+        "title": "Grammar: Clear On-Demand Diagnostics",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.translateCitations",
+        "title": "TeX -> Translate In-Text Citations to .bib",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fuzzySearchSection",
+        "title": "S -> Fuzzy Search Zotero for Selection / Section",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.quotesNotesReport",
+        "title": "Zotero -> Quotes & Notes Report (.tex / .log)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalSearchZotero",
+        "title": "S -> Fractal Search Zotero ('z)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalNewSkeleton",
+        "title": "Fractal Outline: New Skeleton",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalExpandNode",
+        "title": "Fractal Outline: Expand Node (+1 Scale)",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalZoomScale",
+        "title": "Fractal Outline: Zoom to Scale",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalBalanceReport",
+        "title": "Fractal Outline: Structure & Balance Report",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalPromoteNode",
+        "title": "Fractal Outline: Promote Subtree",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalDemoteNode",
+        "title": "Fractal Outline: Demote Subtree",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.fractalRefreshOutline",
+        "title": "Fractal Outline: Refresh",
+        "category": "Moade",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "moade.fractalRevealLine",
+        "title": "Fractal Outline: Reveal Line",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.syncNow",
+        "title": "Sync Now",
+        "category": "Moade"
+      },
+      {
+        "command": "moade.auditPathHygiene",
+        "title": "Audit Path Hygiene",
+        "category": "Moade"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "moade.fractalOutline",
+          "name": "Moade Fractal Outline",
+          "when": "editorLangId == 'moade' || editorLangId == 'latex' || editorLangId == 'markdown' || editorLangId == 'markdown_latex_combined' || editorLangId == 'plaintext'"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "moade.submenu",
+        "label": "Moade"
+      },
+      {
+        "id": "moade.automationsSubmenu",
+        "label": "Automations"
+      },
+      {
+        "id": "moade.spellingSubmenu",
+        "label": "Spelling & Grammar"
+      },
+      {
+        "id": "moade.researchToolsSubmenu",
+        "label": "Zotero & TeX Tools"
+      },
+      {
+        "id": "moade.fractalSubmenu",
+        "label": "Fractal Outline"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "moade.insertTemplate",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.projectReport"
+        },
+        {
+          "command": "moade.buildDocument",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.buildWithBiber",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.buildWithPandoc",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.viewPdf",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.buildAndView",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.refreshDiagnostics"
+        },
+        {
+          "command": "moade.zoteroPullNotes",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.zoteroSearchZotPy",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.incitefulSearch"
+        },
+        {
+          "command": "moade.archSearch"
+        },
+        {
+          "command": "moade.booksSearch"
+        },
+        {
+          "command": "moade.boxListFolder"
+        },
+        {
+          "command": "moade.publicaListGeos"
+        },
+        {
+          "command": "moade.publicaGeoByFips"
+        },
+        {
+          "command": "moade.publicaSystemById"
+        },
+        {
+          "command": "moade.dwListFeeds"
+        },
+        {
+          "command": "moade.dwFetchFeedByUrl"
+        },
+        {
+          "command": "moade.dwTopNews"
+        },
+        {
+          "command": "moade.lookupISBN"
+        },
+        {
+          "command": "moade.insertBookCitation",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grantsSearch"
+        },
+        {
+          "command": "moade.searchNSFGrants"
+        },
+        {
+          "command": "moade.searchUniversityGrants"
+        },
+        {
+          "command": "moade.searchActiveGrants"
+        },
+        {
+          "command": "moade.nsfSearch"
+        },
+        {
+          "command": "moade.nsfSearchByPI"
+        },
+        {
+          "command": "moade.nsfSearchByInstitution"
+        },
+        {
+          "command": "moade.unifiedGrantsSearch"
+        },
+        {
+          "command": "moade.unifiedSearchByPI"
+        },
+        {
+          "command": "moade.unifiedSearchByInstitution"
+        },
+        {
+          "command": "moade.configureUnifiedSearch"
+        },
+        {
+          "command": "moade.buildLitReviewSeed"
+        },
+        {
+          "command": "moade.searchWikipedia",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.searchOED",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.countText"
+        },
+        {
+          "command": "moade.completeSentence"
+        },
+        {
+          "command": "moade.completeParagraph"
+        },
+        {
+          "command": "moade.toggleCompletion"
+        },
+        {
+          "command": "moade.selectCompletionLevel"
+        },
+        {
+          "command": "moade.toggleResearchMode"
+        },
+        {
+          "command": "moade.refreshBibliography"
+        },
+        {
+          "command": "moade.showQuickFix",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.installExtension"
+        },
+        {
+          "command": "moade.checkInstallation"
+        },
+        {
+          "command": "moade.canvasSearch"
+        },
+        {
+          "command": "moade.canvasGrades"
+        },
+        {
+          "command": "moade.canvasPullCourse"
+        },
+        {
+          "command": "moade.feedlySearch"
+        },
+        {
+          "command": "moade.feedlySubscriptions"
+        },
+        {
+          "command": "moade.feedlyContentSearch"
+        },
+        {
+          "command": "moade.spellSuggest",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.spellAddWord",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.spellIgnoreWord",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.spellToggle"
+        },
+        {
+          "command": "moade.spellStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.spellStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.grammarCheckDocument",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarClearDiagnostics",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarToggle"
+        },
+        {
+          "command": "moade.grammarStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.grammarStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.writingToggle"
+        },
+        {
+          "command": "moade.writingStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.writingStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.foldingToggle"
+        },
+        {
+          "command": "moade.foldingStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.foldingStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.paragraphFoldingToggle"
+        },
+        {
+          "command": "moade.paragraphFoldingStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.paragraphFoldingStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.outlineToggle"
+        },
+        {
+          "command": "moade.outlineStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.outlineStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.terminologyToggle"
+        },
+        {
+          "command": "moade.terminologyStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.terminologyStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.researchModeStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.researchModeStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.completionStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.completionStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.completionLevelStatusSentence",
+          "when": "false"
+        },
+        {
+          "command": "moade.completionLevelStatusParagraph",
+          "when": "false"
+        },
+        {
+          "command": "moade.draftingStatusOn",
+          "when": "false"
+        },
+        {
+          "command": "moade.draftingStatusOff",
+          "when": "false"
+        },
+        {
+          "command": "moade.fractalRevealLine",
+          "when": "false"
+        },
+        {
+          "command": "moade.toggleDraftingMode"
+        },
+        {
+          "command": "moade.convertDraftToTex",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarCheckOnDemand",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarCheckSentence",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarCheckParagraph",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarCheckSection",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.grammarClearOnDemand"
+        },
+        {
+          "command": "moade.translateCitations",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fuzzySearchSection",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.quotesNotesReport"
+        },
+        {
+          "command": "moade.fractalSearchZotero"
+        },
+        {
+          "command": "moade.fractalNewSkeleton"
+        },
+        {
+          "command": "moade.fractalExpandNode",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fractalZoomScale",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fractalBalanceReport",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fractalPromoteNode",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fractalDemoteNode",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "moade.fractalRefreshOutline"
+        },
+        {
+          "command": "moade.syncNow"
+        },
+        {
+          "command": "moade.auditPathHygiene"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "moade.fractalRefreshOutline",
+          "when": "view == moade.fractalOutline",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "moade.submenu",
+          "group": "zMoade@1",
+          "when": "editorTextFocus"
+        }
+      ],
+      "moade.submenu": [
+        {
+          "command": "moade.zoteroSearchZotPy",
+          "group": "1_search@1"
+        },
+        {
+          "command": "moade.incitefulSearch",
+          "group": "1_search@2"
+        },
+        {
+          "command": "moade.archSearch",
+          "group": "1_search@3"
+        },
+        {
+          "command": "moade.booksSearch",
+          "group": "1_search@4"
+        },
+        {
+          "command": "moade.searchWikipedia",
+          "group": "1_search@5"
+        },
+        {
+          "command": "moade.searchOED",
+          "group": "1_search@6"
+        },
+        {
+          "command": "moade.canvasSearch",
+          "group": "1_search@7"
+        },
+        {
+          "command": "moade.boxListFolder",
+          "group": "1_search@8"
+        },
+        {
+          "command": "moade.publicaListGeos",
+          "group": "1_search@9"
+        },
+        {
+          "command": "moade.publicaGeoByFips",
+          "group": "1_search@10"
+        },
+        {
+          "command": "moade.publicaSystemById",
+          "group": "1_search@11"
+        },
+        {
+          "command": "moade.dwListFeeds",
+          "group": "1_search@12"
+        },
+        {
+          "command": "moade.dwFetchFeedByUrl",
+          "group": "1_search@13"
+        },
+        {
+          "command": "moade.dwTopNews",
+          "group": "1_search@14"
+        },
+        {
+          "command": "moade.feedlySearch",
+          "group": "1_search@15"
+        },
+        {
+          "command": "moade.feedlySubscriptions",
+          "group": "1_search@16"
+        },
+        {
+          "command": "moade.feedlyContentSearch",
+          "group": "1_search@17"
+        },
+        {
+          "command": "moade.completeSentence",
+          "group": "2_completion@1"
+        },
+        {
+          "command": "moade.completeParagraph",
+          "group": "2_completion@2"
+        },
+        {
+          "command": "moade.refreshBibliography",
+          "group": "2_completion@3"
+        },
+        {
+          "command": "moade.showQuickFix",
+          "group": "3_tools@0"
+        },
+        {
+          "command": "moade.countText",
+          "group": "3_tools@1"
+        },
+        {
+          "command": "moade.insertTemplate",
+          "group": "3_tools@2"
+        },
+        {
+          "submenu": "moade.automationsSubmenu",
+          "group": "3_tools@3"
+        },
+        {
+          "submenu": "moade.spellingSubmenu",
+          "group": "3_tools@4"
+        },
+        {
+          "submenu": "moade.researchToolsSubmenu",
+          "group": "3_tools@5"
+        },
+        {
+          "submenu": "moade.fractalSubmenu",
+          "group": "3_tools@6"
+        },
+        {
+          "command": "moade.syncNow",
+          "group": "3_tools@7"
+        },
+        {
+          "command": "moade.buildAndView",
+          "group": "4_build@1"
+        }
+      ],
+      "moade.automationsSubmenu": [
+        {
+          "command": "moade.draftingStatusOn",
+          "when": "moade.draftingModeOn",
+          "group": "0_drafting@1"
+        },
+        {
+          "command": "moade.draftingStatusOff",
+          "when": "!moade.draftingModeOn",
+          "group": "0_drafting@1"
+        },
+        {
+          "command": "moade.convertDraftToTex",
+          "group": "0_drafting@2"
+        },
+        {
+          "command": "moade.foldingStatusOn",
+          "when": "moade.foldingOn",
+          "group": "1_structure@1"
+        },
+        {
+          "command": "moade.foldingStatusOff",
+          "when": "!moade.foldingOn",
+          "group": "1_structure@1"
+        },
+        {
+          "command": "moade.paragraphFoldingStatusOn",
+          "when": "moade.paragraphFoldingOn",
+          "group": "1_structure@2"
+        },
+        {
+          "command": "moade.paragraphFoldingStatusOff",
+          "when": "!moade.paragraphFoldingOn",
+          "group": "1_structure@2"
+        },
+        {
+          "command": "moade.outlineStatusOn",
+          "when": "moade.outlineOn",
+          "group": "1_structure@3"
+        },
+        {
+          "command": "moade.outlineStatusOff",
+          "when": "!moade.outlineOn",
+          "group": "1_structure@3"
+        },
+        {
+          "command": "moade.writingStatusOn",
+          "when": "moade.writingOn",
+          "group": "2_diagnostics@1"
+        },
+        {
+          "command": "moade.writingStatusOff",
+          "when": "!moade.writingOn",
+          "group": "2_diagnostics@1"
+        },
+        {
+          "command": "moade.terminologyStatusOn",
+          "when": "moade.terminologyOn",
+          "group": "2_diagnostics@2"
+        },
+        {
+          "command": "moade.terminologyStatusOff",
+          "when": "!moade.terminologyOn",
+          "group": "2_diagnostics@2"
+        },
+        {
+          "command": "moade.completionStatusOn",
+          "when": "moade.completionOn",
+          "group": "3_completion@1"
+        },
+        {
+          "command": "moade.completionStatusOff",
+          "when": "!moade.completionOn",
+          "group": "3_completion@1"
+        },
+        {
+          "command": "moade.completionLevelStatusSentence",
+          "when": "moade.completionOn && moade.completionType == 'sentence'",
+          "group": "3_completion@2"
+        },
+        {
+          "command": "moade.completionLevelStatusParagraph",
+          "when": "moade.completionOn && moade.completionType == 'paragraph'",
+          "group": "3_completion@2"
+        },
+        {
+          "command": "moade.researchModeStatusOn",
+          "when": "moade.researchModeOn",
+          "group": "3_completion@3"
+        },
+        {
+          "command": "moade.researchModeStatusOff",
+          "when": "!moade.researchModeOn",
+          "group": "3_completion@3"
+        }
+      ],
+      "moade.spellingSubmenu": [
+        {
+          "command": "moade.spellStatusOn",
+          "when": "moade.cSpellOn",
+          "group": "1_spell@1"
+        },
+        {
+          "command": "moade.spellStatusOff",
+          "when": "!moade.cSpellOn",
+          "group": "1_spell@1"
+        },
+        {
+          "command": "moade.spellSuggest",
+          "group": "1_spell@2"
+        },
+        {
+          "command": "moade.spellAddWord",
+          "group": "1_spell@3"
+        },
+        {
+          "command": "moade.spellIgnoreWord",
+          "group": "1_spell@4"
+        },
+        {
+          "command": "moade.grammarStatusOn",
+          "when": "moade.ltexOn",
+          "group": "2_grammar@1"
+        },
+        {
+          "command": "moade.grammarStatusOff",
+          "when": "!moade.ltexOn",
+          "group": "2_grammar@1"
+        },
+        {
+          "command": "moade.grammarCheckDocument",
+          "group": "2_grammar@2"
+        },
+        {
+          "command": "moade.grammarCheckOnDemand",
+          "group": "2_grammar@3"
+        },
+        {
+          "command": "moade.grammarClearDiagnostics",
+          "group": "2_grammar@4"
+        },
+        {
+          "command": "moade.grammarClearOnDemand",
+          "group": "2_grammar@5"
+        }
+      ],
+      "moade.researchToolsSubmenu": [
+        {
+          "command": "moade.translateCitations",
+          "group": "1_research@1"
+        },
+        {
+          "command": "moade.fuzzySearchSection",
+          "group": "1_research@2"
+        },
+        {
+          "command": "moade.quotesNotesReport",
+          "group": "1_research@3"
+        },
+        {
+          "command": "moade.fractalSearchZotero",
+          "group": "1_research@4"
+        }
+      ],
+      "moade.fractalSubmenu": [
+        {
+          "command": "moade.fractalNewSkeleton",
+          "group": "1_fractal@1"
+        },
+        {
+          "command": "moade.fractalExpandNode",
+          "group": "1_fractal@2"
+        },
+        {
+          "command": "moade.fractalZoomScale",
+          "group": "1_fractal@3"
+        },
+        {
+          "command": "moade.fractalBalanceReport",
+          "group": "1_fractal@4"
+        },
+        {
+          "command": "moade.fractalPromoteNode",
+          "group": "2_fractal_move@1"
+        },
+        {
+          "command": "moade.fractalDemoteNode",
+          "group": "2_fractal_move@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "moade.showQuickFix",
+        "key": "ctrl+.",
+        "mac": "cmd+.",
+        "when": "editorTextFocus && (editorLangId == 'moade' || editorLangId == 'latex' || editorLangId == 'markdown' || editorLangId == 'markdown_latex_combined' || editorLangId == 'plaintext')"
+      },
+      {
+        "command": "moade.toggleSyncfusion",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      }
+    ],
+    "configurationDefaults": {
+      "[moade]": {
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 85,
+        "editor.quickSuggestions": {
+          "comments": "off",
+          "strings": "off",
+          "other": "off"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "moade.argumentColor",
+        "description": "Color for argument-frame markers and headings: @claim, @evidence, @rationale, inline citations, LaTeX section headings, and \\appendix.",
+        "defaults": {
+          "light": "#228B22",
+          "dark": "#7ACE7A",
+          "highContrast": "#80FF80"
+        }
+      },
+      {
+        "id": "moade.methodsColor",
+        "description": "Color for @methods markers.",
+        "defaults": {
+          "light": "#E67700",
+          "dark": "#FFA94D",
+          "highContrast": "#FFB266"
+        }
+      },
+      {
+        "id": "moade.objectionColor",
+        "description": "Color for objection-family markers (@objection, @counterargument, @rebuttal, @concession).",
+        "defaults": {
+          "light": "#9C36B5",
+          "dark": "#C77DFF",
+          "highContrast": "#E0AAFF"
+        }
+      },
+      {
+        "id": "moade.replyColor",
+        "description": "Color for @reply markers.",
+        "defaults": {
+          "light": "#6741D9",
+          "dark": "#A48CF2",
+          "highContrast": "#B8A4FF"
+        }
+      },
+      {
+        "id": "moade.definitionColor",
+        "description": "Color for @definition markers and inline definition commands (\\newglossaryentry, \\newacronym, etc.).",
+        "defaults": {
+          "light": "#7C2D12",
+          "dark": "#E5704D",
+          "highContrast": "#FF8A65"
+        }
+      },
+      {
+        "id": "moade.annotationColor",
+        "description": "Color for annotation markers (@todo, @revise, @question, @flag, @note).",
+        "defaults": {
+          "light": "#868E96",
+          "dark": "#ADB5BD",
+          "highContrast": "#CED4DA"
+        }
+      },
+      {
+        "id": "moade.domainColor",
+        "description": "Color for domain markers (@stereotype, @quantitative, @qualitative, @discipline, @liberal, @conservative).",
+        "defaults": {
+          "light": "#8D6E63",
+          "dark": "#B5A29C",
+          "highContrast": "#C9B8B0"
+        }
+      },
+      {
+        "id": "moade.referenceColor",
+        "description": "Color for inline references (\\ref, \\label, etc.) and \\begin{quote} / \\end{quote} block delimiters.",
+        "defaults": {
+          "light": "#495057",
+          "dark": "#ADB5BD",
+          "highContrast": "#CED4DA"
+        }
+      },
+      {
+        "id": "moade.theoremColor",
+        "description": "Color for theorem-like \\begin / \\end block delimiters (theorem, lemma, proposition, corollary, etc.).",
+        "defaults": {
+          "light": "#7F5539",
+          "dark": "#C49B7F",
+          "highContrast": "#D4B299"
+        }
+      },
+      {
+        "id": "moade.bracketColor",
+        "description": "Color for square brackets [ and ] in markdown-like documents.",
+        "defaults": {
+          "light": "#C92A2A",
+          "dark": "#FF8787",
+          "highContrast": "#FF9999"
+        }
+      },
+      {
+        "id": "moade.parenthesisColor",
+        "description": "Color for parentheses ( and ) in markdown-like documents.",
+        "defaults": {
+          "light": "#339AF0",
+          "dark": "#74C0FC",
+          "highContrast": "#9EC5FF"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Moade",
+      "properties": {
+        "moade.enableFoldingProvider": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable folding for section, environment, appendix, and @marker blocks."
+        },
+        "moade.enableParagraphFolding": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable indentation-based outline folding. Every line with deeper indentation than its predecessor folds under the nearest shallower (parent) line, so nested outline drafts collapse cleanly. Complements section and @marker folding — set to false to restore the older behavior of only folding headings and markers."
+        },
+        "moade.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable writing, citation, and argument diagnostics."
+        },
+        "moade.draftingMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mute live LaTeX, writing, spelling, and grammar diagnostics while drafting. Run on-demand grammar checks anytime."
+        },
+        "moade.drafting.muteLatexErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "In Drafting Mode (and on auto-muted draft extensions such as .d), suppress LaTeX citation, reference, and quote-attribution diagnostics."
+        },
+        "moade.drafting.muteWritingDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "In global Drafting Mode, suppress Moade prose, heading, argument-flow, and terminology diagnostics."
+        },
+        "moade.drafting.muteSpellingAndGrammar": {
+          "type": "boolean",
+          "default": true,
+          "description": "When toggling Drafting Mode on, temporarily mute installed cSpell/LTeX extensions and restore their previous state when Drafting Mode turns off."
+        },
+        "moade.drafting.autoMuteExtensions": {
+          "type": "array",
+          "default": [
+            ".d"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "File extensions whose LaTeX coding errors are automatically muted until converted to .tex."
+        },
+        "moade.grammar.maxSentenceWords": {
+          "type": "number",
+          "default": 45,
+          "minimum": 15,
+          "description": "Sentence word-count threshold flagged during on-demand prose/academic grammar checks."
+        },
+        "moade.quickFix.externalProviderTimeoutMs": {
+          "type": "number",
+          "default": 600,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Maximum time (in ms) Moade Quick Fix waits for external code-action providers before displaying local Moade fixes immediately."
+        },
+        "moade.enableOutlineProvider": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable an academic outline with sections and argument markers."
+        },
+        "moade.enableTerminologyDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable terminology-variation diagnostics based on workspace text files."
+        },
+        "moade.maxQuoteWords": {
+          "type": "number",
+          "default": 80,
+          "minimum": 20,
+          "description": "Maximum preferred words in a quote environment before warning."
+        },
+        "moade.maxHedgesPerParagraph": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "description": "Maximum hedging terms per paragraph before warning."
+        },
+        "moade.styleProfile": {
+          "type": "string",
+          "enum": [
+            "apa",
+            "chicago",
+            "department"
+          ],
+          "default": "apa",
+          "description": "Citation style profile used by diagnostics."
+        },
+        "moade.departmentPreferredCitationCommand": {
+          "type": "string",
+          "default": "parencite",
+          "description": "Preferred citation command for the department style profile (without leading backslash)."
+        },
+        "moade.latexEngine": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "pdflatex",
+            "xelatex",
+            "lualatex"
+          ],
+          "default": "auto",
+          "description": "LaTeX engine to use when building. 'auto' probes PATH in order: lualatex → xelatex → pdflatex."
+        },
+        "moade.markers": {
+          "type": "array",
+          "default": [
+            "claim",
+            "premise",
+            "warrant",
+            "rationale",
+            "data",
+            "evidence",
+            "methods",
+            "results",
+            "reply",
+            "counterargument",
+            "rebuttal",
+            "concession",
+            "objection",
+            "argument",
+            "support",
+            "citation",
+            "definition",
+            "quote",
+            "stereotype",
+            "quantitative",
+            "qualitative",
+            "discipline",
+            "liberal",
+            "conservative",
+            "todo",
+            "revise",
+            "question",
+            "flag",
+            "note"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Markers recognized by folding, diagnostics, snippets, and outline providers."
+        },
+        "moade.diagnosticsExclude": {
+          "type": "array",
+          "default": [
+            "**/MANUAL.md",
+            "**/README.md"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Glob patterns for files to exclude from Moade diagnostics. Useful for documentation and README files that contain LaTeX examples."
+        },
+        "moade.inciteful.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the canonical Inciteful package directory, its __init__.py, or an inciteful.py compatibility module. Leave empty to use the bundled package."
+        },
+        "moade.openalex.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to openalex.py script for scholarly metadata search. Leave empty to use bundled script."
+        },
+        "moade.openalex.mailto": {
+          "type": "string",
+          "default": "",
+          "description": "Email address for OpenAlex polite pool (better rate limits). Use your institutional email."
+        },
+        "moade.box.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to box.py script for Box content automation. Leave empty to use bundled script."
+        },
+        "moade.publica.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to publica_forensics.py script (symlink or source file). Leave empty to use bundled script."
+        },
+        "moade.publica.timeout": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "Timeout in milliseconds for ProPublica API commands (default: 30000ms / 30 seconds)."
+        },
+        "moade.publica.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "ProPublica API key for endpoints that require authentication (Forensics currently works without a key)."
+        },
+        "moade.dw.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to dw_rss.py script for Deutsche Welle RSS feeds. Leave empty to use bundled script."
+        },
+        "moade.dw.timeout": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "Timeout in milliseconds for DW RSS commands (default: 30000ms / 30 seconds)."
+        },
+        "moade.nih.packagePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to NIH API package directory for grant and publication search. Leave empty to use bundled package."
+        },
+        "moade.arch.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to arch.py script for Internet Archive access. Leave empty to use bundled script."
+        },
+        "moade.arch.accessKey": {
+          "type": "string",
+          "default": "",
+          "description": "Internet Archive S3 access key for authenticated operations (optional)."
+        },
+        "moade.arch.secretKey": {
+          "type": "string",
+          "default": "",
+          "description": "Internet Archive S3 secret key for authenticated operations (optional)."
+        },
+        "moade.books.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to google_books.py script for book discovery and metadata. Leave empty to use bundled script."
+        },
+        "moade.books.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Books API key for enhanced rate limits (optional). Generate at https://console.cloud.google.com/"
+        },
+        "moade.grants.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to grants_gov.py script for federal funding opportunity search. Leave empty to use bundled script."
+        },
+        "moade.grants.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Grants.gov API key for enhanced access (optional, currently not required for public search)."
+        },
+        "moade.nsf.scriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to nsf_api.py script for NSF award search. Leave empty to use bundled script."
+        },
+        "moade.nsf.rateLimit": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.1,
+          "description": "NSF API rate limit in requests per second (default: 1.0, conservative since no limits documented)."
+        },
+        "moade.unifiedGrants.enableNIH": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable NIH in unified grants search."
+        },
+        "moade.unifiedGrants.enableNSF": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable NSF in unified grants search."
+        },
+        "moade.unifiedGrants.enableGrantsGov": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Grants.gov in unified grants search."
+        },
+        "moade.unifiedGrants.mergeStrategy": {
+          "type": "string",
+          "enum": [
+            "chronological",
+            "amount",
+            "grouped",
+            "interleaved"
+          ],
+          "default": "chronological",
+          "description": "Strategy for merging results from multiple sources. 'chronological' sorts by date (most recent first), 'amount' by funding amount (highest first), 'grouped' groups by source, 'interleaved' alternates between sources."
+        },
+        "moade.unifiedGrants.deduplication": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable deduplication to remove duplicate grants across sources."
+        },
+        "moade.unifiedGrants.timeout": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "Timeout in milliseconds for each API search (default: 30000ms / 30 seconds)."
+        },
+        "moade.completion.level": {
+          "type": "string",
+          "enum": [
+            "off",
+            "sentence",
+            "paragraph"
+          ],
+          "default": "off",
+          "description": "Text completion level: 'off' (disabled), 'sentence' (complete one sentence), 'paragraph' (complete 3-5 sentences)."
+        },
+        "moade.completion.lastLevel": {
+          "type": "string",
+          "enum": [
+            "sentence",
+            "paragraph"
+          ],
+          "default": "sentence",
+          "description": "Internal: remembers the most recent non-off completion level so toggling Text Completion off → on restores the previous choice. Editing this directly has no effect on whether completion is currently active."
+        },
+        "moade.completion.model": {
+          "type": "string",
+          "default": "claude-haiku-4-5",
+          "description": "Anthropic Claude model ID used for sentence and paragraph completions (for example 'claude-haiku-4-5' or 'claude-sonnet-4-5')."
+        },
+        "moade.completion.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Temperature for text generation (0.0 = focused, 1.0 = creative). Default: 0.7"
+        },
+        "moade.completion.contextLines": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Number of lines before cursor to include as context for completion. Default: 10"
+        },
+        "moade.completion.researchMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable Research Mode: completion suggestions include relevant citations from your Zotero collection"
+        },
+        "moade.anthropic.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic (Claude) API key for text completion. Get your key at https://console.anthropic.com/settings/keys"
+        },
+        "moade.canvas.domain": {
+          "type": "string",
+          "default": "",
+          "description": "Canvas LMS domain (e.g. 'myschool.instructure.com'). Required for Canvas integration."
+        },
+        "moade.canvas.accessToken": {
+          "type": "string",
+          "default": "",
+          "description": "Canvas LMS API access token. Generate at https://<your-domain>/profile/settings"
+        },
+        "moade.canvas.packagePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to canvas_lms package directory. Leave empty to use bundled package."
+        },
+        "moade.canvas.pullDestination": {
+          "type": "string",
+          "default": "",
+          "description": "Destination folder for 'Pull Canvas Course to Markdown'. Tilde ~ is expanded. Leave empty to use ~/Documents/Canvas Courses."
+        },
+        "moade.feedly.accessToken": {
+          "type": "string",
+          "default": "",
+          "description": "Feedly API access token. Generate at https://feedly.com/v3/auth/dev"
+        },
+        "moade.feedly.packagePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to feedly_client package directory. Leave empty to use bundled package."
+        },
+        "moade.feedly.timeout": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "Timeout in milliseconds for Feedly API commands (default: 30000ms / 30 seconds)."
+        },
+        "moade.completion.collectionMap": {
+          "type": "object",
+          "default": {},
+          "description": "Optional filename-to-Zotero-collection map used in Research Mode completions (e.g. {\"01_intro.tex\": \"01 Literature\"})."
+        },
+        "moade.canvas.disallowedDestinationPattern": {
+          "type": "string",
+          "default": "",
+          "description": "Optional case-insensitive regular expression of destination paths that 'Pull Canvas Course to Markdown' must refuse."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ifatunji/moade-vscode.git"
+  },
+  "homepage": "https://github.com/ifatunji/moade-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/ifatunji/moade-vscode/issues"
+  }
+}
