@@ -60,6 +60,7 @@ function walkTree(rootDir) {
       const rel = path.relative(rootDir, full).split(path.sep).join("/");
       if (entry.name === ".DS_Store") continue;
       if (rel === "node_modules" || rel.startsWith("node_modules/")) continue;
+      if (rel === ".git" || rel.startsWith(".git/")) continue; // repo's own git dir, not a nested one
       if (rel === "dist" || rel.startsWith("dist/")) continue;
       if (entry.isDirectory()) {
         dirs.push(rel);
