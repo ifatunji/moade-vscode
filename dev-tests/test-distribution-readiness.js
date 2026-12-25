@@ -12,6 +12,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const Module = require("module");
+const os = require("os");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -59,8 +60,9 @@ function walkTree(rootDir) {
       const full = path.join(dir, entry.name);
       const rel = path.relative(rootDir, full).split(path.sep).join("/");
       if (entry.name === ".DS_Store") continue;
+      if (rel === ".git") continue; // checkout directory or worktree pointer
+      assert.notStrictEqual(entry.name, ".git", `No nested .git entry should exist in extension/: ${rel}`);
       if (rel === "node_modules" || rel.startsWith("node_modules/")) continue;
-      if (rel === ".git" || rel.startsWith(".git/")) continue; // repo's own git dir, not a nested one
       if (rel === "dist" || rel.startsWith("dist/")) continue;
       if (entry.isDirectory()) {
         dirs.push(rel);
@@ -89,7 +91,6 @@ function verifyContainment(files, dirs) {
   for (const d of dirs) {
     const base = path.posix.basename(d);
     assert.notStrictEqual(base, "__pycache__", `Python __pycache__ must not exist in tree: ${d}`);
-    assert.notStrictEqual(base, ".git", `No nested .git directory should exist in extension/: ${d}`);
   }
 
   for (const rel of files) {
@@ -103,12 +104,12 @@ function verifyContainment(files, dirs) {
   }
 }
 
-function verifyPrivacyAndSelfContainment(files) {
+function verifyPrivacyAndSelfContainment(files, rootDir = ROOT) {
   const violations = [];
   for (const rel of files) {
     if (rel === SELF_REL) continue;
     if (rel.endsWith(".png") || rel.endsWith(".ico")) continue;
-    const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const content = fs.readFileSync(path.join(rootDir, rel), "utf8");
     for (const { label, re } of FORBIDDEN_CONTENT_PATTERNS) {
       const m = content.match(re);
       if (m) {
@@ -121,6 +122,35 @@ function verifyPrivacyAndSelfContainment(files) {
     0,
     `Privacy or self-containment violations detected:\n  - ${violations.join("\n  - ")}`
   );
+}
+
+function verifyGitBoundaries() {
+  for (const directory of [true, false]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "distribution-test-"));
+    try {
+      const marker = path.join(root, ".git");
+      const source = path.join(root, "src", "ordinary.js");
+      fs.mkdirSync(path.dirname(source));
+      if (directory) {
+        fs.mkdirSync(marker);
+        fs.writeFileSync(path.join(marker, "config"), "../" + "meta");
+      } else {
+        fs.writeFileSync(marker, "gitdir: ../" + "meta");
+      }
+      fs.writeFileSync(source, "com~apple~CloudDocs/" + "Moade");
+      const { files, dirs } = walkTree(root);
+      assert.deepStrictEqual(dirs, ["src"]);
+      assert.deepStrictEqual(files, ["src/ordinary.js"]);
+      assert.throws(() => verifyPrivacyAndSelfContainment(files, root), /ordinary\.js: matched/);
+
+      const nested = path.join(root, "src", ".git");
+      if (directory) fs.mkdirSync(nested);
+      else fs.writeFileSync(nested, "gitdir: ../fixture");
+      assert.throws(() => walkTree(root), /No nested \.git entry .*src\/\.git/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }
 }
 
 function verifyMarkdownRelativeLinks(files) {
@@ -209,6 +239,7 @@ function verifyManifestAndInstallerHealth() {
 }
 
 function main() {
+  verifyGitBoundaries();
   console.log("[test] Starting distribution readiness, containment, and privacy checks...");
   const { files, dirs } = walkTree(ROOT);
   verifyContainment(files, dirs);
