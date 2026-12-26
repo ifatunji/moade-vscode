@@ -3,30 +3,18 @@
 
 const { spawnSync } = require("child_process");
 const path = require("path");
-const fs = require("fs");
+const { choosePython } = require("./python-for-tests");
 
 console.log("[test-runner] Starting Moade Extension Test Suite...");
 
 const ROOT = path.resolve(__dirname, "..");
-const homedir = require("os").homedir();
-const candidateVenv = process.platform === "win32"
-  ? path.join(homedir, ".venvs", "moade-extension", "Scripts", "python.exe")
-  : path.join(homedir, ".venvs", "moade-extension", "bin", "python3");
-let pythonBin = process.platform === "win32" ? "python" : "python3";
 
-if (fs.existsSync(candidateVenv)) {
-  pythonBin = candidateVenv;
-  console.log(`[test-runner] Using virtual environment python: ${pythonBin}`);
-} else {
-  console.log(`[test-runner] Virtual env not found. Falling back to system: ${pythonBin}`);
-}
-
-function runStage(label, cmd, args) {
+function runStage(label, cmd, args, extraEnv = {}) {
   console.log(`\n[test-runner] ${label}`);
   const result = spawnSync(cmd, args, {
     stdio: "inherit",
     cwd: ROOT,
-    env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
+    env: { ...process.env, ...extraEnv, PYTHONDONTWRITEBYTECODE: "1" },
   });
   if (result.status !== 0) {
     console.error(`[test-runner] FAIL: ${label} failed with exit status ${result.status}`);
@@ -34,6 +22,8 @@ function runStage(label, cmd, args) {
   }
 }
 
+runStage("Checking offline Python selection...", process.execPath, ["./dev-tests/test-python-selection.js"]);
+const pythonBin = choosePython();
 runStage("1. Running Python export tests...", pythonBin, ["-B", "scripts/canvas_lms/test_export.py"]);
 
 if (process.env.MOADE_CANVAS_LIVE === "1") {
@@ -43,7 +33,9 @@ if (process.env.MOADE_CANVAS_LIVE === "1") {
 }
 
 runStage("3. Running python-runtime isolation tests...", "node", ["./dev-tests/test-python-runtime.js"]);
-runStage("4. Running Inciteful package/adapter tests...", "node", ["./dev-tests/test-inciteful-adapter.js"]);
+runStage("4. Running Inciteful package/adapter tests...", "node", ["./dev-tests/test-inciteful-adapter.js"], {
+  MOADE_PYTHON: pythonBin,
+});
 runStage("5. Running multi-editor installer tests...", "node", ["./dev-tests/test-install-vsix.js"]);
 runStage("6. Running diagnostics performance regression tests...", "node", ["./dev-tests/test-diagnostics-performance.js"]);
 runStage("7. Running language features smoke tests...", "node", ["./dev-tests/test-language-features-smoke.js"]);

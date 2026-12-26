@@ -42,7 +42,7 @@ function runCheck(cursorListing, cursorExitCode) {
       encoding: "utf8",
       env: {
         ...process.env,
-        PATH: `${binDir}:${process.env.PATH}`
+        PATH: `${binDir}${path.delimiter}${process.env.PATH}`
       }
     });
   } finally {
