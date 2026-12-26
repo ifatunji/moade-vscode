@@ -166,8 +166,8 @@ async function testLifecycleCleanupDoesNotMaskResults() {
     const client = configuredBridge(legacyModule);
     const ping = await client.ping();
     assert.strictEqual(
-      fs.realpathSync(ping.module),
-      fs.realpathSync(legacyModule),
+      fs.realpathSync.native(ping.module),
+      fs.realpathSync.native(legacyModule),
       "flat inciteful.py inside another package loads as the configured module"
     );
     assert.deepStrictEqual(
