@@ -29,9 +29,12 @@ function runTests() {
   // 2. Setup mock extension directory for testing exists/does-not-exist behavior
   const mockExtensionRoot = path.join(__dirname, "mock-extension-root-" + Date.now());
   const mockBundledDir = path.join(mockExtensionRoot, BUNDLED_PYTHON_RELATIVE_PATH);
+  // Keep the raw inputs. On Windows a leading slash resolves against the current drive.
+  const existingPath = "/existing/path";
+  const otherPath = "/other/path";
 
   // 2.1 Test when bundled python path does not exist
-  const envInput1 = { PYTHONPATH: "/existing/path", OTHER_VAR: "value" };
+  const envInput1 = { PYTHONPATH: existingPath, OTHER_VAR: "value" };
   const envOutput1 = injectPythonPath(envInput1, mockExtensionRoot);
   assert.deepStrictEqual(envOutput1, envInput1, "injectPythonPath must return a clone/identical env if path does not exist");
   assert.notStrictEqual(envOutput1, envInput1, "injectPythonPath must not return the exact same object reference (avoid direct mutations)");
@@ -40,18 +43,18 @@ function runTests() {
   // 2.2 Test when bundled python path exists
   fs.mkdirSync(mockBundledDir, { recursive: true });
   try {
-    const envInput2 = { PYTHONPATH: "/existing/path", OTHER_VAR: "value" };
+    const envInput2 = { PYTHONPATH: existingPath, OTHER_VAR: "value" };
     const envOutput2 = injectPythonPath(envInput2, mockExtensionRoot);
     
     assert.strictEqual(envOutput2.OTHER_VAR, "value", "OTHER_VAR must be preserved");
     assert.strictEqual(
       envOutput2.PYTHONPATH,
-      mockBundledDir + path.delimiter + "/existing/path",
+      mockBundledDir + path.delimiter + path.resolve(existingPath),
       "PYTHONPATH must have bundled path prepended"
     );
     assert.strictEqual(
       envInput2.PYTHONPATH,
-      "/existing/path",
+      existingPath,
       "Original envInput object must not be mutated"
     );
     console.log("  OK: injectPythonPath successfully prepends bundled path when it exists");
@@ -63,9 +66,9 @@ function runTests() {
     console.log("  OK: injectPythonPath handles missing PYTHONPATH correctly");
 
     // 2.4 Test when the bundled path is already in the PYTHONPATH
-    const envInput4 = { PYTHONPATH: mockBundledDir + path.delimiter + "/other/path" };
+    const envInput4 = { PYTHONPATH: mockBundledDir + path.delimiter + otherPath };
     const envOutput4 = injectPythonPath(envInput4, mockExtensionRoot);
-    assert.strictEqual(envOutput4.PYTHONPATH, mockBundledDir + path.delimiter + "/other/path", "Bundled path should not be duplicated");
+    assert.strictEqual(envOutput4.PYTHONPATH, mockBundledDir + path.delimiter + path.resolve(otherPath), "Bundled path should not be duplicated");
     console.log("  OK: injectPythonPath prevents duplicates in PYTHONPATH");
 
     // 2.5 Test with null/undefined env inputs (robustness checks)
@@ -87,11 +90,11 @@ function runTests() {
     const isDarwinOrWin32 = process.platform === "darwin" || process.platform === "win32";
     if (isDarwinOrWin32) {
       const mixedCaseDir = mockBundledDir.toUpperCase() === mockBundledDir ? mockBundledDir.toLowerCase() : mockBundledDir.toUpperCase();
-      const envInput5 = { PYTHONPATH: mixedCaseDir + path.delimiter + "/other/path" };
+      const envInput5 = { PYTHONPATH: mixedCaseDir + path.delimiter + otherPath };
       const envOutput5 = injectPythonPath(envInput5, mockExtensionRoot);
       assert.strictEqual(
-        envOutput5.PYTHONPATH.split(path.delimiter).filter(Boolean)[0],
-        mixedCaseDir,
+        envOutput5.PYTHONPATH,
+        mixedCaseDir + path.delimiter + path.resolve(otherPath),
         "Bundled path should not be duplicated when case differs on macOS/Windows"
       );
       console.log("  OK: injectPythonPath performs case-insensitive duplicate matching on this platform");

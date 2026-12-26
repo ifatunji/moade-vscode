@@ -51,7 +51,9 @@ const configuration = {
   markers: undefined
 };
 
-function makeDocument(fileName, text, languageId = "markdown") {
+function makeDocument(fixturePath, text, languageId = "markdown") {
+  // Use one native path for fileName, uri.fsPath, document lookup and open counts.
+  const fileName = path.normalize(fixturePath);
   const uri = Uri.file(fileName);
   const document = {
     fileName,
@@ -169,7 +171,9 @@ function opensSince(snapshot, fileName) {
 async function run() {
   const bib = makeDocument("/workspace/refs.bib", "@article{known, title={Known}}", "plaintext");
   const first = makeDocument("/workspace/first.tex", "\\label{first}", "latex");
-  const second = makeDocument("/workspace/second.tex", "\\label{second}", "latex");
+  // A redundant segment exercises the same normalized save lookup on POSIX.
+  const second = makeDocument("/workspace/./second.tex", "\\label{second}", "latex");
+  assert.strictEqual(second.uri.fsPath, path.join(path.sep, "workspace", "second.tex"), "fixture URI uses the native path");
   const plain = makeDocument("/workspace/plain.md", "Hi.");
   const citation = makeDocument("/workspace/citation.tex", "\\cite{known}", "latex");
 
@@ -192,9 +196,15 @@ async function run() {
   const updated = await cache.getWorkspaceLabelIndex();
   assert(updated.byLabel.has("first"), "unchanged label remains indexed");
   assert(updated.byLabel.has("updated"), "saved label update is indexed");
+  assert.strictEqual(updated.byLabel.get("updated")[0].uri.fsPath, second.fileName, "updated label belongs to the saved document");
   assert(!updated.byLabel.has("second"), "stale label is removed");
   assert.strictEqual(opensSince(beforeIncremental, second.fileName), 1, "incremental update reopens only the saved file");
   assert.strictEqual(opensSince(beforeIncremental, first.fileName), 0, "incremental update avoids unchanged files");
+  assert.deepStrictEqual(
+    [...openCounts.keys()].filter((name) => opensSince(beforeIncremental, name) > 0),
+    [second.fileName],
+    "no other workspace document was reopened"
+  );
   console.log("  OK: saved-file invalidation updates an initialized index incrementally");
 
   const scheduled = makeDocument("/workspace/scheduled.md", "Diagnostic scheduling fixture.");

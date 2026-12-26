@@ -87,9 +87,8 @@ except ImportError:
         CanvasValidationError,
     )
 
-import os  # noqa: E402
 import tempfile  # noqa: E402
-from pathlib import Path  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
 import yaml  # noqa: E402
 
@@ -654,17 +653,27 @@ def test_check_writable_creates_dest_and_passes():
         assert target.is_dir()
 
 
-def test_check_writable_raises_on_readonly():
+def test_check_writable_removes_probe():
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp)
-        os.chmod(target, 0o500)  # read+execute, no write
+        _check_writable(target)
+        assert list(target.iterdir()) == []
+
+
+def test_check_writable_wraps_probe_permission_error():
+    denied = PermissionError("probe write denied")
+    with tempfile.TemporaryDirectory() as tmp, patch.object(tempfile, "NamedTemporaryFile") as create:
+        target = Path(tmp)
+        probe = create.return_value.__enter__.return_value
+        probe.write.side_effect = denied
         try:
             _check_writable(target)
-            raise AssertionError("expected OSError on read-only dir")
+            raise AssertionError("expected OSError on denied probe write")
         except OSError as e:
             assert "not writable" in str(e).lower()
-        finally:
-            os.chmod(target, 0o700)
+            assert e.__cause__ is denied
+        create.assert_called_once_with(prefix=".canvas-pull-writetest-", dir=str(target), delete=True)
+        probe.write.assert_called_once()
 
 
 # ---------------------------------------------------------------------------

@@ -6,7 +6,7 @@ const fs = require("fs");
 const Module = require("module");
 const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { choosePython } = require("./python-for-tests");
 
 const EXTENSION_ROOT = path.resolve(__dirname, "..");
 const VSCODE_STUB = {
@@ -23,20 +23,6 @@ Module._load = function patchedLoad(request, parent, isMain) {
   if (request === "vscode") return VSCODE_STUB;
   return originalLoad.call(this, request, parent, isMain);
 };
-
-function choosePython() {
-  const candidates = [
-    process.env.MOADE_PYTHON,
-    path.join(os.homedir(), ".venvs", "moade-extension", "bin", "python3"),
-    path.join(os.homedir(), ".venvs", "meta", "bin", "python"),
-    "python3",
-  ].filter(Boolean);
-  for (const candidate of candidates) {
-    const probe = spawnSync(candidate, ["-c", "import requests"], { encoding: "utf8" });
-    if (probe.status === 0) return candidate;
-  }
-  throw new Error("No Python runtime with requests is available for the Inciteful mirror test");
-}
 
 function makeVscodeUi({ inputs, chooseAction = "similar" }) {
   const documents = [];
@@ -180,8 +166,8 @@ async function testLifecycleCleanupDoesNotMaskResults() {
     const client = configuredBridge(legacyModule);
     const ping = await client.ping();
     assert.strictEqual(
-      fs.realpathSync(ping.module),
-      fs.realpathSync(legacyModule),
+      fs.realpathSync.native(ping.module),
+      fs.realpathSync.native(legacyModule),
       "flat inciteful.py inside another package loads as the configured module"
     );
     assert.deepStrictEqual(
